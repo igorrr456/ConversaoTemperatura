@@ -1,0 +1,27 @@
+﻿@model ConversaoTemperatura.Models.Temperatura
+
+<form asp-controller="Home" asp-action="Conversao" method="post">
+    <div class="form-group">
+        <label asp-for="Valor">Digite a temperatura em Celsius</label>
+        <input asp-for="Valor" class="form-control" placeholder="Digite o valor em Celsius" />
+        <span asp-validation-for="Valor" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+<div class="row text-center mt-4">
+    <div class="col">
+        <strong>Resultados:</strong><br>
+        Celsius: @ViewBag.Valor
+        <br />
+        Fahrenheit: @ViewBag.Fahrenheit
+        <br />
+        Kelvin: @ViewBag.Kelvin
+        <br />
+        Reaumur: @ViewBag.Reaumur
+        <br />
+        Rankine: @ViewBag.Rankine
+    </div>
+</div>

@@ -83,6 +83,18 @@ namespace ConversaoTemperatura.Controllers
             return View(f);
         }
 
+        public IActionResult Conversao()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Conversao(Temperatura t)
+        {
+            t.Calcular();
+            return View(t);
+        }
+
         public IActionResult Privacy()
         {
             return View();
