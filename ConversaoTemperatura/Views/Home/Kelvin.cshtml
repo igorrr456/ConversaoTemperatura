@@ -1,0 +1,23 @@
+﻿@model ConversaoTemperatura.Models.Kelvin
+
+<form asp-controller="Home" asp-action="Kelvin" method="post">
+    <div class="form-group">
+        <label asp-for="Valor"></label>
+        <input asp-for="Valor" class="form-control" placeholder="Digite um valor em Kelvin"/>
+        <span asp-validation-for="Valor" class="text-danger"></span>
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Calcular</button>
+</form>
+
+<div class="row text-center mt-4">
+    <div class="col">
+        <strong></strong><br>
+        Resultado para Fahrenheit: @ViewBag.Fahrenheit
+        <br />
+        Resultado para Celsius: @ViewBag.Celsius
+        <br />
+        Resultado para Reaumur: @ViewBag.Reaumur
+        <br />
+        Resultado para Rankine: @ViewBag.Rankine
+    </div>

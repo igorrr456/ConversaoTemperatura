@@ -21,9 +21,22 @@ namespace ConversaoTemperatura.Controllers
         public IActionResult Celsius(Celsius c)
         {
 
-            c.Fahrenheit = ((c.Fahrenheit * 1,8) + 32);
+            c.Fahrenheit = ((c.Valor * 1.8) + 32);
+        
+            c.Kelvin = c.Valor + 273.15;
+            
+            c.Reaumur = c.Valor * 0.8;
+    
+            c.Rankinc = ((c.Valor * 1.8) + 491.67 );
 
-            return View();
+
+            ViewBag.Celsius = c.Valor;
+            ViewBag.Fahrenheit = c.Fahrenheit;
+            ViewBag.Kelvin = c.Kelvin;
+            ViewBag.Reaumur = c.Reaumur;
+            ViewBag.Rankine = c.Rankinc;
+
+            return View(c);
         }
 
 
@@ -32,18 +45,21 @@ namespace ConversaoTemperatura.Controllers
             return View();
         }
 
-
+       
         [HttpPost]
         public IActionResult Kelvin(Kelvin k)
         {
+            k.Fahrenheit = (k.Valor * 1.8) - 459.67;
+            k.Celsius = k.Valor - 273.15;
+            k.Reaumur = k.Celsius * 0.8;
+            k.Rankinc = k.Valor * 1.8;
 
-            T.Area = ((T.Bmaior + T.Bmenor) * T.Altura) / 2;
+            ViewBag.Fahrenheit = k.Fahrenheit;
+            ViewBag.Celsius = k.Celsius;
+            ViewBag.Reaumur = k.Reaumur;
+            ViewBag.Rankine = k.Rankinc;
 
-            ViewBag.Area = T.Area;
-
-
-
-            return View();
+            return View(k);
         }
 
         public IActionResult Fahrenheit()
@@ -51,32 +67,20 @@ namespace ConversaoTemperatura.Controllers
             return View();
         }
 
+        [HttpPost]
         public IActionResult Fahrenheit(Fahrenheit f)
         {
+            f.Kelvin = (f.Valor + 459.67) / 1.8;
+            f.Rankinc = f.Valor + 459.67;
+            f.Celsius = (f.Valor - 32) / 1.8;
+            f.Reaumur = (f.Valor - 32) / 2.25;
 
-            T.Area = ((T.Bmaior + T.Bmenor) * T.Altura) / 2;
+            ViewBag.Kelvin = f.Kelvin;
+            ViewBag.Rankine = f.Rankinc;
+            ViewBag.Celsius = f.Celsius;
+            ViewBag.Reaumur = f.Reaumur;
 
-            ViewBag.Area = T.Area;
-
-
-
-            return View();
-        }
-
-        public IActionResult Rankinc(Rankinc r)
-        {
-            return View();
-        }
-        public IActionResult Reaumur(Reaumur re)
-        {
-
-            T.Area = ((T.Bmaior + T.Bmenor) * T.Altura) / 2;
-
-            ViewBag.Area = T.Area;
-
-            
-
-            return View();
+            return View(f);
         }
 
         public IActionResult Privacy()
